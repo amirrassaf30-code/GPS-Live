@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>GPS Live</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #080b12;
+    color: white;
+    font-family: Tahoma, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.app {
+    width: 100%;
+    max-width: 430px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    background: #182b45;
+    border: 1px solid #28578a;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.header small {
+    color: #8292a8;
+    display: block;
+    margin-top: 5px;
+}
+
+.card {
+    background: #111824;
+    border: 1px solid #202d3e;
+    border-radius: 22px;
+    padding: 24px;
+    margin-bottom: 15px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #aab8ca;
+    font-size: 14px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #64748b;
+}
+
+.dot.active {
+    background: #22c55e;
+    box-shadow: 0 0 12px #22c55e;
+}
+
+.main-title {
+    font-size: 23px;
+    margin: 24px 0 10px;
+}
+
+.description {
+    color: #8292a8;
+    font-size: 13px;
+    line-height: 2;
+}
+
+button {
+    width: 100%;
+    border: none;
+    border-radius: 13px;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.start {
+    background: #2563eb;
+    color: white;
+}
+
+.stop {
+    background: #3a1d27;
+    color: #ff7187;
+}
+
+.info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.info-box {
+    background: #0b111b;
+    border: 1px solid #202d3e;
+    padding: 14px;
+    border-radius: 13px;
+    min-width: 0;
+}
+
+.info-box small {
+    color: #8292a8;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.info-box strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.notice {
+    color: #8493a7;
+    font-size: 11px;
+    text-align: center;
+    line-height: 2;
+    margin-top: 22px;
+}
+
+#message {
+    color: #60a5fa;
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 2;
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+    <div class="header">
+        <div class="logo">📍</div>
+        <div>
+            <h2>GPS Live</h2>
+            <small>سیستم اشتراک‌گذاری موقعیت</small>
+        </div>
+    </div>
+
+    <section class="card">
+
+        <div class="status">
+            <span id="dot" class="dot"></span>
+            <span id="status">اشتراک‌گذاری غیرفعال است</span>
+        </div>
+
+        <h1 class="main-title">موقعیت زنده شما</h1>
+
+        <p class="description">
+            با فعال کردن اشتراک‌گذاری، موقعیت دستگاه شما
+            تا زمانی که آن را متوقف کنید دریافت می‌شود.
+        </p>
+
+        <button class="start" id="start">
+            شروع اشتراک‌گذاری
+        </button>
+
+        <button class="stop" id="stop" hidden>
+            توقف اشتراک‌گذاری
+        </button>
+
+        <p id="message">
+            برای شروع، دکمه بالا را انتخاب کنید.
+        </p>
+
+        <div class="info">
+
+            <div class="info-box">
+                <small>عرض جغرافیایی</small>
+                <strong id="lat">---</strong>
+            </div>
+
+            <div class="info-box">
+                <small>طول جغرافیایی</small>
+                <strong id="lon">---</strong>
+            </div>
+
+            <div class="info-box">
+                <small>دقت GPS</small>
+                <strong id="accuracy">---</strong>
+            </div>
+
+            <div class="info-box">
+                <small>آخرین دریافت</small>
+                <strong id="time">---</strong>
+            </div>
+
+        </div>
+    </section>
+
+    <p class="notice">
+        موقعیت فقط با اجازه شما دریافت می‌شود.
+        در این نسخه آزمایشی، اطلاعات فقط روی همین صفحه نمایش داده می‌شود
+        و هنوز به سرور یا ربات بله ارسال نمی‌شود.
+    </p>
+
+</main>
+
+<script>
+let watchId = null;
+
+const start = document.getElementById("start");
+const stop = document.getElementById("stop");
+const statusText = document.getElementById("status");
+const message = document.getElementById("message");
+const dot = document.getElementById("dot");
+
+start.onclick = () => {
+
+    if (!navigator.geolocation) {
+        message.textContent = "مرورگر شما از GPS پشتیبانی نمی‌کند.";
+        return;
+    }
+
+    const approved = confirm(
+        "آیا با دریافت و اشتراک‌گذاری موقعیت خود موافق هستید؟"
+    );
+
+    if (!approved) return;
+
+    message.textContent = "در انتظار دریافت موقعیت...";
+
+    watchId = navigator.geolocation.watchPosition(
+
+        position => {
+
+            const coords = position.coords;
+
+            document.getElementById("lat").textContent =
+                coords.latitude.toFixed(6);
+
+            document.getElementById("lon").textContent =
+                coords.longitude.toFixed(6);
+
+            document.getElementById("accuracy").textContent =
+                Math.round(coords.accuracy) + " متر";
+
+            document.getElementById("time").textContent =
+                new Date(position.timestamp).toLocaleTimeString("fa-IR");
+
+            statusText.textContent = "دریافت موقعیت فعال است";
+            dot.classList.add("active");
+
+            message.textContent = "موقعیت دستگاه دریافت شد.";
+
+            start.hidden = true;
+            stop.hidden = false;
+        },
+
+        error => {
+            message.textContent =
+                "خطا در دریافت موقعیت. مجوز مکان‌یابی را بررسی کنید.";
+
+            stopSharing();
+        },
+
+        {
+            enableHighAccuracy: true,
+            maximumAge: 0,
+            timeout: 30000
+        }
+    );
+};
+
+function stopSharing() {
+
+    if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+    }
+
+    statusText.textContent = "اشتراک‌گذاری غیرفعال است";
+    dot.classList.remove("active");
+
+    start.hidden = false;
+    stop.hidden = true;
+
+    message.textContent = "اشتراک‌گذاری متوقف شد.";
+}
+
+stop.onclick = stopSharing;
+
+</script>
+
+</body>
+</html>
