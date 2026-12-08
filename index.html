@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b12">
 <title>GPS Live</title>
 
 <style>
@@ -24,298 +23,230 @@ body {
     padding: 20px;
 }
 
-.app {
+.panel {
     width: 100%;
     max-width: 430px;
-}
-
-.header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 30px;
-}
-
-.logo {
-    width: 48px;
-    height: 48px;
-    background: #182b45;
-    border: 1px solid #28578a;
-    border-radius: 15px;
-    display: grid;
-    place-items: center;
-    font-size: 25px;
-}
-
-.header h2 {
-    margin: 0;
-    font-size: 21px;
-}
-
-.header small {
-    color: #8292a8;
-    display: block;
-    margin-top: 5px;
-}
-
-.card {
-    background: #111824;
-    border: 1px solid #202d3e;
+    background: #111827;
+    border: 1px solid #263449;
     border-radius: 22px;
-    padding: 24px;
-    margin-bottom: 15px;
+    padding: 25px;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 0;
 }
 
 .status {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #aab8ca;
-    font-size: 14px;
-}
-
-.dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #64748b;
-}
-
-.dot.active {
-    background: #22c55e;
-    box-shadow: 0 0 12px #22c55e;
-}
-
-.main-title {
-    font-size: 23px;
-    margin: 24px 0 10px;
-}
-
-.description {
-    color: #8292a8;
-    font-size: 13px;
-    line-height: 2;
+    color: #9ca3af;
+    margin: 20px 0;
 }
 
 button {
     width: 100%;
-    border: none;
-    border-radius: 13px;
-    padding: 16px;
-    font-size: 15px;
-    font-weight: bold;
+    padding: 15px;
+    border: 0;
+    border-radius: 12px;
+    font-size: 16px;
     cursor: pointer;
     margin-top: 12px;
 }
 
-.start {
-    background: #2563eb;
+#start {
+    background: #16a34a;
     color: white;
 }
 
-.stop {
-    background: #3a1d27;
-    color: #ff7187;
+#stop {
+    background: #dc2626;
+    color: white;
 }
 
 .info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 22px;
-}
-
-.info-box {
-    background: #0b111b;
-    border: 1px solid #202d3e;
-    padding: 14px;
-    border-radius: 13px;
-    min-width: 0;
-}
-
-.info-box small {
-    color: #8292a8;
-    display: block;
-    margin-bottom: 10px;
-}
-
-.info-box strong {
-    font-size: 13px;
+    background: #1f2937;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 20px;
+    line-height: 2;
+    direction: ltr;
     overflow-wrap: anywhere;
-}
-
-.notice {
-    color: #8493a7;
-    font-size: 11px;
-    text-align: center;
-    line-height: 2;
-    margin-top: 22px;
-}
-
-#message {
-    color: #60a5fa;
-    font-size: 13px;
-    margin-top: 15px;
-    line-height: 2;
 }
 </style>
 </head>
 
 <body>
 
-<main class="app">
+<div class="panel">
+    <h1>GPS Live</h1>
+    <p>اشتراک‌گذاری موقعیت مکانی</p>
 
-    <div class="header">
-        <div class="logo">📍</div>
-        <div>
-            <h2>GPS Live</h2>
-            <small>سیستم اشتراک‌گذاری موقعیت</small>
-        </div>
+    <div class="status" id="status">
+        اشتراک‌گذاری خاموش است
     </div>
 
-    <section class="card">
+    <button id="start">شروع اشتراک‌گذاری</button>
+    <button id="stop" disabled>توقف اشتراک‌گذاری</button>
 
-        <div class="status">
-            <span id="dot" class="dot"></span>
-            <span id="status">اشتراک‌گذاری غیرفعال است</span>
-        </div>
-
-        <h1 class="main-title">موقعیت زنده شما</h1>
-
-        <p class="description">
-            با فعال کردن اشتراک‌گذاری، موقعیت دستگاه شما
-            تا زمانی که آن را متوقف کنید دریافت می‌شود.
-        </p>
-
-        <button class="start" id="start">
-            شروع اشتراک‌گذاری
-        </button>
-
-        <button class="stop" id="stop" hidden>
-            توقف اشتراک‌گذاری
-        </button>
-
-        <p id="message">
-            برای شروع، دکمه بالا را انتخاب کنید.
-        </p>
-
-        <div class="info">
-
-            <div class="info-box">
-                <small>عرض جغرافیایی</small>
-                <strong id="lat">---</strong>
-            </div>
-
-            <div class="info-box">
-                <small>طول جغرافیایی</small>
-                <strong id="lon">---</strong>
-            </div>
-
-            <div class="info-box">
-                <small>دقت GPS</small>
-                <strong id="accuracy">---</strong>
-            </div>
-
-            <div class="info-box">
-                <small>آخرین دریافت</small>
-                <strong id="time">---</strong>
-            </div>
-
-        </div>
-    </section>
-
-    <p class="notice">
-        موقعیت فقط با اجازه شما دریافت می‌شود.
-        در این نسخه آزمایشی، اطلاعات فقط روی همین صفحه نمایش داده می‌شود
-        و هنوز به سرور یا ربات بله ارسال نمی‌شود.
-    </p>
-
-</main>
+    <div class="info">
+        <div>Latitude: <span id="lat">---</span></div>
+        <div>Longitude: <span id="lon">---</span></div>
+        <div>Accuracy: <span id="accuracy">---</span></div>
+    </div>
+</div>
 
 <script>
+const API = "https://gps-live.amirrassaf10.workers.dev";
+
 let watchId = null;
+let sending = false;
 
-const start = document.getElementById("start");
-const stop = document.getElementById("stop");
-const statusText = document.getElementById("status");
-const message = document.getElementById("message");
-const dot = document.getElementById("dot");
+let token = localStorage.getItem("gps_token");
 
-start.onclick = () => {
+const statusBox = document.getElementById("status");
+const startBtn = document.getElementById("start");
+const stopBtn = document.getElementById("stop");
+
+function status(text) {
+    statusBox.textContent = text;
+}
+
+async function registerDevice() {
+    const response = await fetch(API + "/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            consent: true
+        })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.token) {
+        throw new Error("ثبت دستگاه ناموفق بود");
+    }
+
+    localStorage.setItem("gps_token", data.token);
+    localStorage.setItem("gps_device_id", data.deviceId);
+
+    token = data.token;
+}
+
+async function sendLocation(position) {
+    const coords = position.coords;
+
+    document.getElementById("lat").textContent =
+        coords.latitude;
+
+    document.getElementById("lon").textContent =
+        coords.longitude;
+
+    document.getElementById("accuracy").textContent =
+        Math.round(coords.accuracy) + " m";
+
+    const response = await fetch(API + "/location", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+            lat: coords.latitude,
+            lon: coords.longitude,
+            accuracy: coords.accuracy,
+            gpsTimestamp: position.timestamp
+        })
+    });
+
+    if (!response.ok) {
+        throw new Error("ارسال موقعیت ناموفق بود");
+    }
+
+    status("موقعیت با موفقیت ارسال شد");
+}
+
+startBtn.onclick = async () => {
+    if (sending) return;
 
     if (!navigator.geolocation) {
-        message.textContent = "مرورگر شما از GPS پشتیبانی نمی‌کند.";
+        status("مرورگر از GPS پشتیبانی نمی‌کند");
         return;
     }
 
-    const approved = confirm(
-        "آیا با دریافت و اشتراک‌گذاری موقعیت خود موافق هستید؟"
+    const consent = confirm(
+        "آیا اجازه می‌دهید موقعیت مکانی شما برای مدیر GPS Live ارسال شود؟"
     );
 
-    if (!approved) return;
+    if (!consent) return;
 
-    message.textContent = "در انتظار دریافت موقعیت...";
+    try {
+        startBtn.disabled = true;
+        status("در حال ثبت دستگاه...");
 
-    watchId = navigator.geolocation.watchPosition(
-
-        position => {
-
-            const coords = position.coords;
-
-            document.getElementById("lat").textContent =
-                coords.latitude.toFixed(6);
-
-            document.getElementById("lon").textContent =
-                coords.longitude.toFixed(6);
-
-            document.getElementById("accuracy").textContent =
-                Math.round(coords.accuracy) + " متر";
-
-            document.getElementById("time").textContent =
-                new Date(position.timestamp).toLocaleTimeString("fa-IR");
-
-            statusText.textContent = "دریافت موقعیت فعال است";
-            dot.classList.add("active");
-
-            message.textContent = "موقعیت دستگاه دریافت شد.";
-
-            start.hidden = true;
-            stop.hidden = false;
-        },
-
-        error => {
-            message.textContent =
-                "خطا در دریافت موقعیت. مجوز مکان‌یابی را بررسی کنید.";
-
-            stopSharing();
-        },
-
-        {
-            enableHighAccuracy: true,
-            maximumAge: 0,
-            timeout: 30000
+        if (!token) {
+            await registerDevice();
         }
-    );
+
+        sending = true;
+        stopBtn.disabled = false;
+
+        watchId = navigator.geolocation.watchPosition(
+            async (position) => {
+                try {
+                    await sendLocation(position);
+                } catch (error) {
+                    status("خطا در ارسال موقعیت؛ دوباره تلاش می‌شود");
+                }
+            },
+            (error) => {
+                status("خطای GPS: " + error.message);
+            },
+            {
+                enableHighAccuracy: true,
+                maximumAge: 0,
+                timeout: 30000
+            }
+        );
+
+        status("اشتراک‌گذاری فعال است");
+    } catch (error) {
+        status(error.message);
+        sending = false;
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+    }
 };
 
-function stopSharing() {
-
+stopBtn.onclick = async () => {
     if (watchId !== null) {
         navigator.geolocation.clearWatch(watchId);
         watchId = null;
     }
 
-    statusText.textContent = "اشتراک‌گذاری غیرفعال است";
-    dot.classList.remove("active");
+    sending = false;
+    stopBtn.disabled = true;
+    startBtn.disabled = false;
 
-    start.hidden = false;
-    stop.hidden = true;
+    try {
+        if (token) {
+            await fetch(API + "/stop", {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            });
+        }
 
-    message.textContent = "اشتراک‌گذاری متوقف شد.";
-}
+        localStorage.removeItem("gps_token");
+        localStorage.removeItem("gps_device_id");
+        token = null;
 
-stop.onclick = stopSharing;
-
+        status("اشتراک‌گذاری متوقف شد");
+    } catch (error) {
+        status("ارسال درخواست توقف ناموفق بود");
+    }
+};
 </script>
 
 </body>
